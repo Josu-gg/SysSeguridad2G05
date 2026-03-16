@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="SysSeguridad2G05.BL/SysSeguridad2G05.BL.csproj" Id="b5dbb145-7e33-4824-81a9-3c47a64a40b0" />
+  <Project Path="SysSeguridad2G05.DAL/SysSeguridad2G05.DAL.csproj" Id="1be76adb-f0b7-43d0-9e29-bf1fb7262d39" />
   <Project Path="SysSeguridad2G05.EN/SysSeguridad2G05.EN.csproj" />
+  <Project Path="SysSeguridad2G05.MVC/SysSeguridad2G05.MVC.csproj" Id="359455ff-5c74-4230-8121-8a8f5d9ce628" />
 </Solution>
