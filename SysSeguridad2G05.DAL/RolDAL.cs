@@ -43,5 +43,51 @@ namespace SysSeguridad2G05.DAL
             }
             return result;
         }
+        /// <summary>
+        /// Realiza una busqueda por el id del rol, si lo encuentra devuelve el objeto completo, de lo contrario devuelve un objeto vacio
+        /// </summary>
+        /// <param name="pRol"></param>
+        /// <returns></returns>
+        public static async Task<Rol> BuscarPorId(Rol pRol)
+        {
+            Rol rol = new Rol();
+            using (var dbcContexto = new DBContexto())
+            {
+                rol = await dbcContexto.Rol.FirstOrDefaultAsync(s => s.Id == pRol.Id);
+            }
+            return rol;
+        }
+        public static async Task<List<Rol>> ObtenerTodosAsync()
+        {
+            List<Rol> roles = new List<Rol>();
+            using(var dbContexto = new DBContexto())
+            {
+                roles = await dbContexto.Rol.ToListAsync();
+            }
+            return roles;
+        }
+
+        internal static IQueryable<Rol> QuerySelect (IQueryable<Rol> pQuery, Rol pRol)
+        {
+            if (pRol.Id > 0)
+                pQuery = pQuery.Where(s => s.Id == pRol.Id);
+            if (string.IsNullOrWhiteSpace(pRol.Nombre))
+                pQuery = pQuery.Where(s => s.Nombre.Contains(pRol.Nombre));
+            pQuery = pQuery.OrderByDescending(s => s.Id).AsQueryable();
+            if (pRol.Top_Aux > 0)
+                pQuery = pQuery.Take(pRol.Top_Aux).AsQueryable();
+            return pQuery;
+        }
+        public static async Task<List<Rol>> BuscarAsync(Rol pRol)
+        {
+                var roles= new List<Rol>();
+            using(var dbcontexto= new DBContexto())
+            {
+                var select = dbcontexto.Rol.AsQueryable();
+                select = QuerySelect(select, pRol);
+                roles = await select.ToListAsync();
+            }
+            return roles;
+        }
     }
 }
