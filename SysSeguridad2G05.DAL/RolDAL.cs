@@ -8,7 +8,7 @@ namespace SysSeguridad2G05.DAL
 {
     public class RolDAL
     {
-        public static async Task<int> CrearAsync(Rol pRol)
+        public static async Task<int> GuardarAsync(Rol pRol)
         {
             int result = 0;
             using (var dbContexto = new DBContexto())

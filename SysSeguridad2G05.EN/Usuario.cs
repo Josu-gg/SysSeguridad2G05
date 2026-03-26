@@ -14,7 +14,7 @@ namespace SysSeguridad2G05.EN
         [ForeignKey("Rol")]
         [Required(ErrorMessage = "El rol es obligatorio")]
         [Display(Name = "Rol")]
-        public int IdRool { get; set; }
+        public int IdRol { get; set; }
         [Required(ErrorMessage = "El nombre es obligatorio")]
         [StringLength(40,ErrorMessage ="Maximo 40 letras, no sea burro")]
         [Display(Name = "Nombre")]
